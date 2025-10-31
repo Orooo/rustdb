@@ -1,0 +1,12 @@
+[package]
+name = "workload_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ctrlc = "3"
+crossbeam-channel = "0.5"
+
+# Windows에서 프로세스 우선순위를 바꾸고 싶을 때 사용 (옵션)
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.52", features = ["Win32_System_Threading", "Win32_Foundation"] }
